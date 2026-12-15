@@ -1,0 +1,21 @@
+name: Validate RFQ Templates & Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run example RFQ validation
+        run: python scripts/validate_rfq.py examples/sample-rfq-18000bph-pet-water-opp.yaml
+      - name: Run unit tests
+        run: |
+          python -m pip install pytest
+          PYTHONPATH=. pytest -v

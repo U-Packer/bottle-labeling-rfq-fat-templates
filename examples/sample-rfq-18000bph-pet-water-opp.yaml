@@ -1,0 +1,71 @@
+# Example Completed RFQ: 500 ml PET Still Water Line (18,000 BPH Rotary OPP Hot-Melt)
+# Validate with: python scripts/validate_rfq.py examples/sample-rfq-18000bph-pet-water-opp.yaml
+
+schema_version: "1.0"
+
+project:
+  name: "Line 2 - 500ml PET Still Water OPP Labeling Upgrade"
+  company: "Pacific Springs Bottling Co."
+  country: "Indonesia"
+  city: "Jakarta"
+  contact_name: "Budi Santoso"
+  contact_role: "Plant Engineering Manager"
+  contact_email: "engineering@example-bottler.com"
+  project_type: "new_line"
+  incoterms: "CIF"
+
+throughput:
+  upstream_filler_bph: 15000
+  required_labeler_rated_bph: 18000
+  operating_hours_per_day: 16
+  operating_days_per_year: 300
+  target_accuracy_mm: 0.5
+
+technology:
+  process_type: "rotary_opp_hot_melt"
+  optical_orientation_required: false
+  non_stop_dual_reel_splice: true
+  post_label_vision_inspection: true
+  auto_reject_station: true
+  date_coder_integration: true
+  pressurized_empty_bottle: false
+  wet_bottle_air_knife: false
+
+primary_container:
+  sku_name: "500ml Round PET Water Bottle"
+  industry: "bottled_water"
+  material: "PET"
+  shape: "round"
+  volume_ml: 500
+  diameter_mm: 64.0
+  height_mm: 205.0
+  condition_at_labeler: "filled_capped"
+  total_sku_count: 2
+
+label:
+  application_style: "wrap_around"
+  material: "OPP_film"
+  length_mm: 213.0
+  height_mm: 60.0
+  thickness_um: 38.0
+  overlap_mm: 12.0
+  transparent_label: false
+  roll_core_id_mm: 76
+  roll_max_od_mm: 380
+  roll_wind_direction: 3
+
+utilities_and_layout:
+  flow_direction: "left_to_right"
+  conveyor_height_mm: 1050
+  voltage_v: 380
+  phases: 3
+  frequency_hz: 50
+  compressed_air_mpa: 0.7
+  hmi_language: "English"
+
+compliance_and_fat:
+  ce_machinery_directive: true
+  iso_9001_manufacturer: true
+  real_bottle_fat_required: true
+  fat_witness_mode: "live_video"
+  spare_parts_2yr_quote: true

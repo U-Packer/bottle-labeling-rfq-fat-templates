@@ -1,0 +1,73 @@
+# Machine-Readable Bottle Labeling Machine RFQ Specification (v1.0)
+# Validate with: python scripts/validate_rfq.py <your-rfq-file.yaml>
+# License: CC BY 4.0 (U-Packer - https://www.u-packer.com/)
+
+schema_version: "1.0"
+
+project:
+  name: "TBD - Line Name & Product"
+  company: "TBD - Legal Company Name"
+  country: "TBD"
+  city: "TBD"
+  contact_name: "TBD"
+  contact_role: "Plant Director / Project Engineer"
+  contact_email: "TBD"
+  project_type: "new_line" # new_line | retrofit | replacement
+  incoterms: "CIF" # FOB | CIF | EXW | DAP
+
+throughput:
+  upstream_filler_bph: 15000
+  required_labeler_rated_bph: 18000
+  operating_hours_per_day: 16
+  operating_days_per_year: 300
+  target_accuracy_mm: 0.5 # typical: 0.5 round, 1.0 contoured
+
+technology:
+  # Supported types: rotary_opp_hot_melt | rotary_self_adhesive | modular_combination
+  process_type: "rotary_opp_hot_melt"
+  optical_orientation_required: false
+  non_stop_dual_reel_splice: false
+  post_label_vision_inspection: true
+  auto_reject_station: true
+  date_coder_integration: false
+  pressurized_empty_bottle: false
+  wet_bottle_air_knife: false
+
+primary_container:
+  sku_name: "500ml Round PET Bottle"
+  industry: "bottled_water" # bottled_water | beverage | edible_oil | sauce_condiment | jar_can | brewery_wine | household_chemical
+  material: "PET" # PET | HDPE | PP | glass | metal_tin
+  shape: "round" # round | square | oval | flat | handled_contoured
+  volume_ml: 500
+  diameter_mm: 64.0 # For non-round, set equivalent major width and attach 2D drawing
+  height_mm: 205.0
+  condition_at_labeler: "filled_capped" # empty | pressurized_empty | filled_capped
+  total_sku_count: 1
+
+label:
+  application_style: "wrap_around" # wrap_around | front_back | front_back_neck | partial_wrap
+  material: "OPP_film" # OPP_film | BOPP_pearl | paper_plastic_composite | self_adhesive_film | self_adhesive_paper
+  length_mm: 213.0
+  height_mm: 60.0
+  thickness_um: 40.0
+  overlap_mm: 12.0 # Required for wrap_around (0 for non-wrap)
+  transparent_label: false
+  roll_core_id_mm: 76 # 76 (3 in) or 152 (6 in)
+  roll_max_od_mm: 380
+  roll_wind_direction: 3 # Standard wind chart 1-8
+
+utilities_and_layout:
+  flow_direction: "left_to_right" # left_to_right | right_to_left
+  conveyor_height_mm: 1050
+  voltage_v: 380
+  phases: 3
+  frequency_hz: 50 # 50 or 60
+  compressed_air_mpa: 0.6
+  hmi_language: "English"
+
+compliance_and_fat:
+  ce_machinery_directive: true
+  iso_9001_manufacturer: true
+  real_bottle_fat_required: true
+  fat_witness_mode: "video_and_photo_report" # in_person | live_video | video_and_photo_report
+  spare_parts_2yr_quote: true
